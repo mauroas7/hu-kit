@@ -26,15 +26,7 @@ export default function Listado() {
     );
 
     return (
-        <Tarjeta
-            titulo="Pedidos"
-            contador={PAGINADOR.total}
-            acciones={
-                <Boton href={href('formulario')} forma="grupo" icono="add">
-                    Nuevo pedido
-                </Boton>
-            }
-        >
+        <Tarjeta titulo="Pedidos" contador={PAGINADOR.total}>
             <div className="mb-4 flex flex-wrap items-end justify-between gap-3">
                 <div className="w-full max-w-sm">
                     <Buscador nombre="buscar-pedidos" valor={busqueda} onChange={setBusqueda} placeholder="Insumo o área…" />

@@ -250,8 +250,10 @@ Lo que fija, para Blade o para revisar una pantalla:
 - El contenido (`p-4 sm:p-6`, el mismo margen que la cabecera, así la flecha y
   el título quedan alineados) entra con `animate-fade-in`, monta el toast
   `Flash` (alias de `AvisoFlotante`) y arranca con una `CabeceraSeccion` con el
-  `titulo`, el `subtitulo` y el `estado`. Las secciones van en mayúscula; una
-  ficha (la que lleva `volver`), sin mayúscula.
+  `titulo`, el `subtitulo` y el `estado`; `acciones` va a la derecha del
+  título, como sus `children` (un botón de alta, un `Buscador`). Las secciones
+  van en mayúscula; una ficha (la que lleva `volver`), sin mayúscula, y
+  `mayuscula` lo decide a mano cuando no alcanza con eso.
 - En el celular, el panel pasa a un desplegable que cuelga de la cabecera
   (`animate-menu-in`, `bg-primary-dark`), con el sistema, las secciones y
   «Modo oscuro». Debajo, un fondo `bg-primary-dark/50` oscurece el contenido y

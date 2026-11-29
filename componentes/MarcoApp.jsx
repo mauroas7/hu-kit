@@ -79,16 +79,19 @@ function Sistema({ sistema, className }) {
  * Una ficha de detalle suma `volver` (un href, una función si no navega, o
  * `{ href | onClick, etiqueta }` para nombrar el destino), que va a la izquierda
  * de la cabecera con su etiqueta, y su título va sin mayúscula, porque es un
- * nombre. `estado` es un nodo junto al título. `migas` es una ruta que la
- * página pasa a mano, `[{ etiqueta, href | onClick }]`, y sólo se ve en
- * escritorio.
+ * nombre; `mayuscula` lo decide a mano. `estado` es un nodo junto al título y
+ * `acciones`, lo que va a la derecha del título (un botón de alta, un
+ * `Buscador`). `migas` es una ruta que la página pasa a mano,
+ * `[{ etiqueta, href | onClick }]`, y sólo se ve en escritorio.
  */
 export default function MarcoApp({
     titulo = 'Inicio',
     subtitulo = null,
     ancho = 'completo',
     volver = null,
+    mayuscula = ! volver,
     estado = null,
+    acciones = null,
     migas = null,
     secciones = [],
     inicio = '/',
@@ -187,7 +190,9 @@ export default function MarcoApp({
                 >
                     <div className={ANCHOS[ancho] ?? ANCHOS.completo}>
                         <AvisoFlotante />
-                        <CabeceraSeccion titulo={titulo} subtitulo={subtitulo} estado={estado} mayuscula={! volver} />
+                        <CabeceraSeccion titulo={titulo} subtitulo={subtitulo} estado={estado} mayuscula={mayuscula}>
+                            {acciones}
+                        </CabeceraSeccion>
                         {children}
                     </div>
                 </main>

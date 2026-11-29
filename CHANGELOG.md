@@ -3,6 +3,17 @@
 Qué trae cada versión de hu-kit, la más nueva arriba. Cómo se numeran y cómo
 se publica una, en [`estilos/README.md`](estilos/README.md#versiones).
 
+## v2.3.0 — 2026-11-29
+
+- `MarcoApp` suma dos props de la cabecera de sección:
+  - `acciones`, lo que va a la derecha del título (un botón de alta, un
+    `Buscador`); en el celular baja debajo, como los `children` de
+    `CabeceraSeccion`;
+  - `mayuscula`, para decidir a mano si el título va en mayúscula. Por
+    defecto, como hasta ahora: sin mayúscula sólo con `volver`.
+
+Qué hacer al adoptarla: nada. Sin las props nuevas, todo queda igual.
+
 ## v2.2.0 — 2026-11-28
 
 - `MarcoApp` habla el idioma de `MarcoPortal`, con las mismas props:

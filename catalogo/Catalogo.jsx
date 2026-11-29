@@ -33,7 +33,18 @@ export const PIEZAS = [
 /** Las pantallas de un sistema inventado, «Pedidos HU», armadas sólo con piezas de hu-kit. */
 export const EJEMPLOS = [
     { clave: 'tablero', etiqueta: 'Tablero', icono: 'monitoring', vista: Tablero, subtitulo: 'Cómo vienen los pedidos este mes' },
-    { clave: 'listado', etiqueta: 'Pedidos', icono: 'list_alt', vista: Listado, subtitulo: 'Los pedidos de insumos de todas las áreas' },
+    {
+        clave: 'listado',
+        etiqueta: 'Pedidos',
+        icono: 'list_alt',
+        vista: Listado,
+        subtitulo: 'Los pedidos de insumos de todas las áreas',
+        acciones: (
+            <Boton href={href('formulario')} forma="grupo" icono="add">
+                Nuevo pedido
+            </Boton>
+        ),
+    },
     { clave: 'formulario', etiqueta: 'Nuevo pedido', icono: 'add_box', vista: Formulario, ancho: 'formulario' },
     {
         clave: 'detalle',
@@ -161,6 +172,7 @@ export default function Catalogo() {
             ancho={actual.ancho ?? 'completo'}
             volver={actual.volver ?? null}
             estado={actual.estado ?? null}
+            acciones={actual.acciones ?? null}
             secciones={secciones}
             inicio={href(ejemplo ? 'tablero' : 'inicio')}
             sistema={ejemplo ? { nombre: 'Pedidos HU', bajada: 'Un sistema de ejemplo' } : { nombre: 'hu-kit', bajada: 'Catálogo de piezas' }}
