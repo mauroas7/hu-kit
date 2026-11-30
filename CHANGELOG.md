@@ -3,6 +3,16 @@
 Qué trae cada versión de hu-kit, la más nueva arriba. Cómo se numeran y cómo
 se publica una, en [`estilos/README.md`](estilos/README.md#versiones).
 
+## v2.4.0 — 2026-11-30
+
+- `MenuDeUsuario`: desde `lg` el nombre del botón llega a 320 px (antes, 224)
+  y, si igual no entra, se lee entero en el `title`; dentro del menú pasa a otro
+  renglón en vez de cortarse. El `rol` va en una píldora azul clara (el tono
+  `info` de `Estado`) en lugar del texto gris.
+
+Qué hacer al adoptarla: nada de código. Revisar la cabecera con un nombre
+largo y con rol.
+
 ## v2.3.1 — 2026-11-30
 
 - Se exporta `propsDelCalendario`, las props de `DayPicker` que comparten

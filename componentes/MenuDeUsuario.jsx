@@ -125,10 +125,15 @@ export default function MenuDeUsuario({ usuario, enlaces = [], salir = null, con
                 onKeyDown={alTeclearEnBoton}
                 className="flex items-center gap-3 rounded-xl text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-secondary"
             >
-                <span className="hidden max-w-56 sm:block">
-                    <span className="block truncate text-sm font-semibold text-primary dark:text-gray-100">{usuario.nombre}</span>
+                {/* Hasta `lg` no pasa de 224 px: en `MarcoApp` el logo va centrado en la cabecera. */}
+                <span className="hidden max-w-56 sm:block lg:max-w-xs">
+                    <span className="block truncate text-sm font-semibold text-primary dark:text-gray-100" title={usuario.nombre}>
+                        {usuario.nombre}
+                    </span>
                     {usuario.rol && (
-                        <span className="block truncate text-xs text-brandText-muted dark:text-brandText-mutedDark">{usuario.rol}</span>
+                        <span className="mt-0.5 inline-block max-w-full truncate rounded-full bg-primary-faint px-2 py-0.5 text-xs font-semibold text-primary dark:bg-primary/20 dark:text-gray-100">
+                            {usuario.rol}
+                        </span>
                     )}
                 </span>
 
@@ -146,7 +151,7 @@ export default function MenuDeUsuario({ usuario, enlaces = [], salir = null, con
                     className="absolute right-0 top-full z-dropdown mt-3 w-64 max-w-[90vw] origin-top-right animate-menu-in overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl focus:outline-none dark:border-gray-800 dark:bg-surface-dark"
                 >
                     <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-800">
-                        <p className="truncate text-sm font-semibold text-primary dark:text-gray-100">{usuario.nombre}</p>
+                        <p className="break-words text-sm font-semibold text-primary dark:text-gray-100">{usuario.nombre}</p>
                         {usuario.detalle && (
                             <p className="truncate text-sm text-brandText-muted dark:text-brandText-mutedDark">{usuario.detalle}</p>
                         )}

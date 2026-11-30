@@ -367,9 +367,12 @@ arme una propia. Con `tamano="app"` (el de `MarcoApp`) no cambia.
 `MenuDeUsuario`, en la cabecera de los dos marcos:
 
 - El botón muestra el nombre (`text-sm font-semibold text-primary`) y, debajo,
-  el `rol` en `text-xs text-brandText-muted`, sólo si lo hay; al lado, la
-  inicial en un cuadrado `size-11 rounded-xl bg-primary`. En el celular, sólo la
-  inicial.
+  el `rol` en una píldora `bg-primary-faint text-xs font-semibold text-primary`
+  (el tono `info` de `Estado`), sólo si lo hay; al lado, la inicial en un
+  cuadrado `size-11 rounded-xl bg-primary`. En el celular, sólo la inicial.
+- El nombre del botón llega a 224 px y, desde `lg`, a 320 px (antes de `lg` el
+  logo de `MarcoApp` va centrado en la cabecera); si no entra, se corta con
+  `title` para leerlo entero. Dentro del menú no se corta: pasa a otro renglón.
 - El menú abre con nombre, `detalle` y correo arriba. `detalle` (el DNI del
   paciente) va sólo ahí, nunca en el botón. El paciente no lleva `rol`.
 - Ítems de 44 px, `rounded-xl text-sm font-semibold text-brandText`, con el
