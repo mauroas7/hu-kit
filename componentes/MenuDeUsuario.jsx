@@ -131,9 +131,7 @@ export default function MenuDeUsuario({ usuario, enlaces = [], salir = null, con
                         {usuario.nombre}
                     </span>
                     {usuario.rol && (
-                        <span className="mt-0.5 inline-block max-w-full truncate rounded-full bg-primary-faint px-2 py-0.5 text-xs font-semibold text-primary dark:bg-primary/20 dark:text-gray-100">
-                            {usuario.rol}
-                        </span>
+                        <span className="block truncate text-xs font-medium text-brandText dark:text-brandText-dark">{usuario.rol}</span>
                     )}
                 </span>
 

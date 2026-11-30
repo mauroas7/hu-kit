@@ -3,6 +3,15 @@
 Qué trae cada versión de hu-kit, la más nueva arriba. Cómo se numeran y cómo
 se publica una, en [`estilos/README.md`](estilos/README.md#versiones).
 
+## v2.5.0 — 2026-11-30
+
+- `MenuDeUsuario`: el `rol` deja la píldora y vuelve a ser texto, en
+  `font-medium` y el gris del texto (`brandText`), más legible que el gris
+  apagado de antes de v2.4.0.
+
+Qué hacer al adoptarla: nada de código. El paciente no lleva `rol`: si un
+sistema se lo manda, que deje de hacerlo.
+
 ## v2.4.0 — 2026-11-30
 
 - `MenuDeUsuario`: desde `lg` el nombre del botón llega a 320 px (antes, 224)
