@@ -464,6 +464,9 @@ que llena el vacío («Pedir un turno»), debajo del texto.
 - `contenidoDelDia(fecha)` lo pasa a la forma de la agenda: celdas más altas,
   con lo que devuelve dentro («2 libres»), que se lee junto con la fecha.
 - No trae marco: lo pone quien lo usa (una `Tarjeta`, el paso de un modal).
+- Para un `DayPicker` propio (un punto en los días con algo, por ejemplo), se
+  parte de `propsDelCalendario`, que trae el locale, la semana, las clases y
+  las celdas de `Calendario`.
 
 ## Archivos
 

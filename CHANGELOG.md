@@ -3,6 +3,14 @@
 Qué trae cada versión de hu-kit, la más nueva arriba. Cómo se numeran y cómo
 se publica una, en [`estilos/README.md`](estilos/README.md#versiones).
 
+## v2.3.1 — 2026-11-30
+
+- Se exporta `propsDelCalendario`, las props de `DayPicker` que comparten
+  `Calendario` y `SelectorFecha` (locale, semana desde el lunes, clases y
+  celdas), para armar un calendario propio con el aspecto del kit.
+
+Qué hacer al adoptarla: nada.
+
 ## v2.3.0 — 2026-11-29
 
 - `MarcoApp` suma dos props de la cabecera de sección:
