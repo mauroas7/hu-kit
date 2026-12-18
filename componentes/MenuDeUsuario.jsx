@@ -45,12 +45,14 @@ function Enlace({ etiqueta, icono = null, href = null, externo = false, deshabil
 /**
  * Quién está adentro y la salida: nombre, `rol` e inicial abren los `enlaces` de
  * la cuenta y cerrar sesión (en celular, sólo la inicial; `detalle`, sólo adentro;
- * `salir` en null si se sale desde otro sistema). `conTema` suma el interruptor
+ * `salir` en null si se sale desde otro sistema). Sin nombre, el botón lleva el
+ * ícono de una persona y nada al lado. `conTema` suma el interruptor
  * «Modo oscuro» antes de cerrar sesión. Es una divulgación, no un `menu`: botón
  * con `aria-expanded`, lista de enlaces, flechas para recorrerla y Escape.
  */
 export default function MenuDeUsuario({ usuario, enlaces = [], salir = null, conTema = false }) {
-    const inicial = usuario.nombre?.trim().charAt(0).toUpperCase() || '?';
+    const nombre = usuario.nombre?.trim() ?? '';
+    const inicial = nombre.charAt(0).toUpperCase();
     const [abierto, setAbierto] = useState(false);
     const idPanel = useId();
     const contenedorRef = useRef(null);
@@ -118,7 +120,7 @@ export default function MenuDeUsuario({ usuario, enlaces = [], salir = null, con
             <button
                 ref={botonRef}
                 type="button"
-                aria-label={`Menú de ${usuario.nombre}`}
+                aria-label={nombre ? `Menú de ${nombre}` : 'Menú de la cuenta'}
                 aria-expanded={abierto}
                 aria-controls={idPanel}
                 onClick={() => setAbierto(! abierto)}
@@ -126,17 +128,19 @@ export default function MenuDeUsuario({ usuario, enlaces = [], salir = null, con
                 className="flex items-center gap-3 rounded-xl text-right focus:outline-none focus-visible:ring-2 focus-visible:ring-primary dark:focus-visible:ring-secondary"
             >
                 {/* Hasta `lg` no pasa de 224 px: en `MarcoApp` el logo va centrado en la cabecera. */}
-                <span className="hidden max-w-56 sm:block lg:max-w-xs">
-                    <span className="block truncate text-sm font-semibold text-primary dark:text-gray-100" title={usuario.nombre}>
-                        {usuario.nombre}
+                {nombre && (
+                    <span className="hidden max-w-56 sm:block lg:max-w-xs">
+                        <span className="block truncate text-sm font-semibold text-primary dark:text-gray-100" title={usuario.nombre}>
+                            {usuario.nombre}
+                        </span>
+                        {usuario.rol && (
+                            <span className="block truncate text-xs font-medium text-brandText dark:text-brandText-dark">{usuario.rol}</span>
+                        )}
                     </span>
-                    {usuario.rol && (
-                        <span className="block truncate text-xs font-medium text-brandText dark:text-brandText-dark">{usuario.rol}</span>
-                    )}
-                </span>
+                )}
 
                 <span className="flex size-11 shrink-0 items-center justify-center rounded-xl bg-primary font-black text-white shadow-md dark:bg-primary-light">
-                    {inicial}
+                    {nombre ? inicial : <Icono nombre="person" className="text-[24px]" />}
                 </span>
             </button>
 
@@ -148,19 +152,21 @@ export default function MenuDeUsuario({ usuario, enlaces = [], salir = null, con
                     onKeyDown={moverConFlechas}
                     className="absolute right-0 top-full z-dropdown mt-3 w-64 max-w-[90vw] origin-top-right animate-menu-in overflow-hidden rounded-2xl border border-gray-100 bg-white shadow-xl focus:outline-none dark:border-gray-800 dark:bg-surface-dark"
                 >
-                    <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-800">
-                        <p className="break-words text-sm font-semibold text-primary dark:text-gray-100">{usuario.nombre}</p>
-                        {usuario.detalle && (
-                            <p className="truncate text-sm text-brandText-muted dark:text-brandText-mutedDark">{usuario.detalle}</p>
-                        )}
-                        {usuario.email && (
-                            <p className="truncate text-xs text-brandText-muted dark:text-brandText-mutedDark">{usuario.email}</p>
-                        )}
-                        {/* Desde `sm` el rol ya está en el botón. */}
-                        {usuario.rol && (
-                            <p className="truncate text-xs text-brandText-muted dark:text-brandText-mutedDark sm:hidden">{usuario.rol}</p>
-                        )}
-                    </div>
+                    {(nombre || usuario.detalle || usuario.email) && (
+                        <div className="border-b border-gray-100 px-4 py-3 dark:border-gray-800">
+                            {nombre && <p className="break-words text-sm font-semibold text-primary dark:text-gray-100">{usuario.nombre}</p>}
+                            {usuario.detalle && (
+                                <p className="truncate text-sm text-brandText-muted dark:text-brandText-mutedDark">{usuario.detalle}</p>
+                            )}
+                            {usuario.email && (
+                                <p className="truncate text-xs text-brandText-muted dark:text-brandText-mutedDark">{usuario.email}</p>
+                            )}
+                            {/* Desde `sm` el rol ya está en el botón. */}
+                            {nombre && usuario.rol && (
+                                <p className="truncate text-xs text-brandText-muted dark:text-brandText-mutedDark sm:hidden">{usuario.rol}</p>
+                            )}
+                        </div>
+                    )}
 
                     {(enlaces.length > 0 || conTema || salir) && (
                         <ul className="p-1.5">

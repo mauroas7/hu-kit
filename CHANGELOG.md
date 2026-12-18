@@ -3,6 +3,15 @@
 Qué trae cada versión de hu-kit, la más nueva arriba. Cómo se numeran y cómo
 se publica una, en [`estilos/README.md`](estilos/README.md#versiones).
 
+## v2.6.0 — 2026-12-18
+
+- `MenuDeUsuario`: sin `usuario.nombre` (vacío o sólo espacios), el cuadrado
+  lleva el ícono de una persona en vez de «?»; el botón no dibuja el bloque del
+  nombre, su `aria-label` dice «Menú de la cuenta» y la cabecera del desplegable
+  sólo sale si hay nombre, `detalle` o correo. Con nombre, nada cambia.
+
+Qué hacer al adoptarla: nada de código.
+
 ## v2.5.0 — 2026-11-30
 
 - `MenuDeUsuario`: el `rol` deja la píldora y vuelve a ser texto, en
